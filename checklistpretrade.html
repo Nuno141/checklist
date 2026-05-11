@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Trade Checklist — 3-Step Trading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #080808;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    color: #F5F5F0;
+    padding: 2rem 1rem;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 620px;
+    background: #0D0D0D;
+    border: 1px solid #1A1A1A;
+    border-radius: 4px;
+    padding: 3rem 3rem 2.5rem;
+    position: relative;
+  }
+
+  .corner { position: absolute; width: 24px; height: 24px; }
+  .corner.tl { top: 16px; left: 16px; border-top: 1px solid #C9A84C55; border-left: 1px solid #C9A84C55; }
+  .corner.br { bottom: 16px; right: 16px; border-bottom: 1px solid #C9A84C55; border-right: 1px solid #C9A84C55; }
+
+  .brand {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: #C9A84C;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.05;
+    color: #F5F5F0;
+    margin-bottom: 0.3rem;
+  }
+  .title span { color: #C9A84C; }
+
+  .subtitle {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 2rem;
+  }
+
+  .divider { border: none; border-top: 1px solid #1A1A1A; margin: 1.5rem 0; }
+
+  .meta-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-bottom: 1.75rem;
+    border: 1px solid #1A1A1A;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .meta-field {
+    padding: 8px 12px;
+    border-right: 1px solid #1A1A1A;
+  }
+  .meta-field:last-child { border-right: none; }
+
+  .meta-label {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #3A3A3A;
+    margin-bottom: 6px;
+  }
+
+  .meta-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #222;
+    width: 100%;
+    color: #F5F5F0;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    padding: 2px 0;
+    outline: none;
+  }
+  .meta-input:focus { border-bottom-color: #C9A84C55; }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #181818;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #111;
+    cursor: pointer;
+    user-select: none;
+  }
+  .item:last-of-type { border-bottom: none; }
+
+  .cb {
+    width: 17px; height: 17px; min-width: 17px;
+    border: 1px solid #2A2A2A;
+    border-radius: 2px;
+    margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+  }
+  .cb.on { background: #C9A84C; border-color: #C9A84C; }
+  .cb svg { display: none; }
+  .cb.on svg { display: block; }
+
+  .item-body { flex: 1; }
+
+  .item-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #F5F5F0;
+    line-height: 1.4;
+  }
+  .item-title em { color: #C9A84C; font-style: normal; }
+
+  .item-desc {
+    font-size: 11px;
+    color: #3D3D3D;
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  .section { margin-bottom: 1.25rem; }
+
+  .rr-box {
+    background: #080808;
+    border: 1px solid #1A1A1A;
+    border-radius: 3px;
+    padding: 14px 16px;
+    margin-bottom: 1.5rem;
+  }
+
+  .rr-label {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 10px;
+  }
+
+  .rr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .rr-field label {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #333;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .rr-field input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #222;
+    width: 100%;
+    color: #F5F5F0;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    padding: 2px 0;
+    outline: none;
+  }
+  .rr-field input:focus { border-bottom-color: #C9A84C55; }
+
+  .rr-result label { color: #C9A84C55; }
+  .rr-value {
+    font-size: 16px;
+    font-family: 'Cormorant Garamond', serif;
+    color: #C9A84C;
+    padding-top: 2px;
+    min-height: 22px;
+  }
+
+  .notes-label {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .notes-label::after { content: ''; flex: 1; height: 1px; background: #181818; }
+
+  textarea {
+    width: 100%;
+    background: #080808;
+    border: 1px solid #1A1A1A;
+    border-radius: 3px;
+    color: #F5F5F0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    padding: 10px 12px;
+    resize: none;
+    outline: none;
+    height: 72px;
+    line-height: 1.6;
+  }
+  textarea::placeholder { color: #2A2A2A; }
+  textarea:focus { border-color: #C9A84C33; }
+
+  .progress-wrap { margin: 1.5rem 0 0.5rem; }
+  .progress-bar {
+    height: 1px;
+    background: #181818;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #C9A84C;
+    border-radius: 2px;
+    transition: width 0.3s;
+    width: 0%;
+  }
+  .progress-text { font-size: 10px; color: #333; text-align: center; }
+  .progress-text.done { color: #C9A84C; }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #141414;
+  }
+
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: #2E2E2E;
+  }
+
+  .reset-btn {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #2A2A2A;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .reset-btn:hover { color: #C9A84C; }
+
+  .disclaimer {
+    font-size: 9px;
+    color: #1E1E1E;
+    text-align: center;
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 540px) {
+    .page { padding: 2rem 1.5rem; }
+    .title { font-size: 28px; }
+    .meta-row { grid-template-columns: 1fr 1fr; }
+    .meta-field:nth-child(2) { border-right: none; }
+    .meta-field:nth-child(3) { border-top: 1px solid #1A1A1A; }
+    .meta-field:nth-child(4) { border-top: 1px solid #1A1A1A; border-right: none; }
+    .rr-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="corner tl"></div>
+  <div class="corner br"></div>
+
+  <div class="brand">Nuno · 3-Step Trading</div>
+  <div class="title">Pre-Trade<br><span>Checklist</span></div>
+  <div class="subtitle">Run this before every entry. No exceptions.</div>
+
+  <div class="meta-row">
+    <div class="meta-field"><div class="meta-label">Date</div><input class="meta-input" type="text" placeholder="DD/MM/YY"></div>
+    <div class="meta-field"><div class="meta-label">Instrument</div><input class="meta-input" type="text" placeholder="NQ / ES"></div>
+    <div class="meta-field"><div class="meta-label">Session</div><input class="meta-input" type="text" placeholder="London / NY"></div>
+    <div class="meta-field"><div class="meta-label">Bias</div><input class="meta-input" type="text" placeholder="Long / Short"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Step 01 — Read the 4H</div>
+    <div class="item" onclick="tog(0)">
+      <div class="cb" id="c0"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,4.5 3.5,7 8,1.5" stroke="#0D0D0D" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <div class="item-title"><em>4H trend identified</em> — long or short bias confirmed</div>
+        <div class="item-desc">Price making higher highs/lows (long) or lower highs/lows (short).</div>
+      </div>
+    </div>
+    <div class="item" onclick="tog(1)">
+      <div class="cb" id="c1"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,4.5 3.5,7 8,1.5" stroke="#0D0D0D" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <div class="item-title"><em>4H Low / High marked</em> — liquidity level clear on chart</div>
+        <div class="item-desc">Stop cluster visible. Dashed line drawn. Know exactly where liquidity sits.</div>
+      </div>
+    </div>
+    <div class="item" onclick="tog(2)">
+      <div class="cb" id="c2"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,4.5 3.5,7 8,1.5" stroke="#0D0D0D" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <div class="item-title"><em>Sweep confirmed</em> — price swept the level and reversed</div>
+        <div class="item-desc">Candle wick pierced the level. Do not enter on this candle — drop to 15min.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Step 02 — Enter on 15min</div>
+    <div class="item" onclick="tog(3)">
+      <div class="cb" id="c3"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,4.5 3.5,7 8,1.5" stroke="#0D0D0D" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <div class="item-title"><em>iFVG identified</em> — entry zone defined on 15min</div>
+        <div class="item-desc">Fair Value Gap left by the impulse move. Zone clearly marked. Price returning to it.</div>
+      </div>
+    </div>
+    <div class="item" onclick="tog(4)">
+      <div class="cb" id="c4"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,4.5 3.5,7 8,1.5" stroke="#0D0D0D" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <div class="item-title"><em>Confirmation candle closed</em> — no anticipation</div>
+        <div class="item-desc">Enter only on candle close. Not before. Patience is part of the edge.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Step 03 — Manage the Trade</div>
+    <div class="item" onclick="tog(5)">
+      <div class="cb" id="c5"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,4.5 3.5,7 8,1.5" stroke="#0D0D0D" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <div class="item-title"><em>SL placed beyond the sweep wick</em></div>
+        <div class="item-desc">Only invalidated if price returns to the sweep level. No tighter.</div>
+      </div>
+    </div>
+    <div class="item" onclick="tog(6)">
+      <div class="cb" id="c6"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,4.5 3.5,7 8,1.5" stroke="#0D0D0D" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <div class="item-title"><em>TP at previous High / Low</em> — logical liquidity target</div>
+        <div class="item-desc">Buy-side or sell-side liquidity. Clear and objective. No guessing.</div>
+      </div>
+    </div>
+    <div class="item" onclick="tog(7)">
+      <div class="cb" id="c7"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,4.5 3.5,7 8,1.5" stroke="#0D0D0D" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <div class="item-title"><em>RR ≥ 1:3 confirmed</em> — minimum threshold met</div>
+        <div class="item-desc">If the math doesn't work, skip the trade. No exceptions. No forcing.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rr-box">
+    <div class="rr-label">RR Calculator</div>
+    <div class="rr-grid">
+      <div class="rr-field"><label>Entry</label><input type="number" placeholder="24063" oninput="calcRR()"></div>
+      <div class="rr-field"><label>Stop Loss</label><input type="number" placeholder="23946" oninput="calcRR()"></div>
+      <div class="rr-field"><label>Take Profit</label><input type="number" placeholder="24297" oninput="calcRR()"></div>
+      <div class="rr-field rr-result"><label>Risk / Reward</label><div class="rr-value" id="rrv">—</div></div>
+    </div>
+  </div>
+
+  <div class="notes-label">Notes</div>
+  <textarea placeholder="Market context, why this setup stood out, what to watch..."></textarea>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
+    <div class="progress-text" id="pt"></div>
+  </div>
+
+  <div class="footer">
+    <div class="tagline">Trend. Sweep. Confirmation.</div>
+    <button class="reset-btn" onclick="reset()">↺ Reset</button>
+  </div>
+
+  <div class="disclaimer">For educational purposes only. Trading carries significant risk. Never risk capital you cannot afford to lose entirely. · @nuno3steptrading</div>
+</div>
+
+<script>
+  let s = Array(8).fill(false);
+
+  function tog(i) {
+    s[i] = !s[i];
+    document.getElementById('c'+i).classList.toggle('on', s[i]);
+    update();
+  }
+
+  function update() {
+    const n = s.filter(Boolean).length;
+    const pct = Math.round(n/8*100);
+    document.getElementById('pf').style.width = pct+'%';
+    const pt = document.getElementById('pt');
+    if(n===8){ pt.textContent='✓ All checks passed. Setup is valid.'; pt.className='progress-text done'; }
+    else if(n>0){ pt.textContent=n+' of 8 checks completed'; pt.className='progress-text'; }
+    else { pt.textContent=''; }
+  }
+
+  function calcRR() {
+    const inputs = document.querySelectorAll('.rr-field input');
+    const e = parseFloat(inputs[0].value);
+    const sl = parseFloat(inputs[1].value);
+    const tp = parseFloat(inputs[2].value);
+    const el = document.getElementById('rrv');
+    if(!e||!sl||!tp){ el.textContent='—'; el.style.color='#C9A84C'; return; }
+    const risk = Math.abs(e-sl), reward = Math.abs(tp-e);
+    if(!risk){ el.textContent='—'; return; }
+    const rr = (reward/risk).toFixed(2);
+    el.textContent = '1 : '+rr;
+    el.style.color = parseFloat(rr)>=3 ? '#C9A84C' : '#E24B4A';
+  }
+
+  function reset() {
+    s = Array(8).fill(false);
+    for(let i=0;i<8;i++) document.getElementById('c'+i).classList.remove('on');
+    document.querySelectorAll('.rr-field input').forEach(el=>el.value='');
+    document.querySelector('textarea').value='';
+    document.querySelectorAll('.meta-input').forEach(el=>el.value='');
+    document.getElementById('rrv').textContent='—';
+    document.getElementById('rrv').style.color='#C9A84C';
+    update();
+  }
+</script>
+</body>
+</html>
